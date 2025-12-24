@@ -1,22 +1,29 @@
 <?php 
 
-// blueprint / molde / padrão / fábrica de objetos
+// blueprint
 class Produto{
 
-    public $preco = 2;
-    public $cor = "verde";
+    public static $preco = 2;
+    public $quantidade = 3;
     public $total = 0;
 
-    function calcula_total() {
+    public function calcula_total() {
+        $this->total = 10 * 20;
+        
+    }
+    public static function gera_id() {
+        return rand(min: 0,max: 9999);
+    }
 
+    function ler() {
+        $this->calcula_total();
+        return $this->total;
     }
 }
 
-$livro = new Produto(); // Instanciação
-/* echo "livro " . $livro->preco;
-echo "<br>"; */
-$livro->preco = 10; // não afeta o molde padrão
+$livro = new Produto();
 
-$celular = new Produto(); // Instanciação
-echo "celular " . $celular->preco;
+$livro->calcula_total();
+echo $livro->ler();
+
 ?>
